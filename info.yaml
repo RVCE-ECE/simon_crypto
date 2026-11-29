@@ -1,56 +1,60 @@
-# Tiny Tapeout project information
+
+# Tiny Tapeout project information (TTSKY26d)
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title: "Hybrid Crypto Selector + SIMON-32/64"
+  author: "RVCE ECE"
+  discord: ""
+  description: "Rule-based AES/SIMON cipher selection engine with an on-chip SIMON-32/64 encryption core"
+  language: "Verilog"
+  clock_hz: 50000000
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  # Design occupies one tile
+  tiles: "1x1"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  # Top-level Tiny Tapeout module
+  top_module: "tt_um_hybrid_crypto_sel"
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  # Source files located inside ./src
   source_files:
     - "project.v"
+    - "selection_logic.v"
+    - "simon_top_clean.v"
+    - "simon_key_schedule.v"
+    - "simon_datapath.v"
+    - "simon_round.v"
+    - "simon_f_function.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+# Pinout configuration
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "WDATA0"
+  ui[1]: "WDATA1"
+  ui[2]: "WDATA2"
+  ui[3]: "WDATA3"
+  ui[4]: "WDATA4"
+  ui[5]: "WDATA5"
+  ui[6]: "WDATA6"
+  ui[7]: "WDATA7"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "RDATA0"
+  uo[1]: "RDATA1"
+  uo[2]: "RDATA2"
+  uo[3]: "RDATA3"
+  uo[4]: "RDATA4"
+  uo[5]: "RDATA5"
+  uo[6]: "RDATA6"
+  uo[7]: "RDATA7"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "ADDR0 (in)"
+  uio[1]: "ADDR1 (in)"
+  uio[2]: "ADDR2 (in)"
+  uio[3]: "ADDR3 (in)"
+  uio[4]: "WE (in)"
+  uio[5]: "START (in)"
+  uio[6]: "FORCE_SIMON (in)"
+  uio[7]: "DONE (out)"
 
 # Do not change!
 yaml_version: 6
