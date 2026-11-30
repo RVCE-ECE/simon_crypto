@@ -1,19 +1,19 @@
-Hybrid Crypto Selector – SIMON-32/64 
+Hybrid Cipher Selector – SIMON-32/64 
 
 <p align="center">
-<b>An Adaptive Hardware-Based Cryptographic Selection System Using Verilog</b>
+<b>An Adaptive Hardware-Based Ciphergraphic Selection System Using Verilog</b>
 </p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/HDL-Verilog-blue" />
 <img src="https://img.shields.io/badge/Platform-Tiny%20Tapeout-purple" />
-<img src="https://img.shields.io/badge/Architecture-Hybrid%20Crypto-green" />
+<img src="https://img.shields.io/badge/Architecture-Hybrid%20Cipher-green" />
 <img src="https://img.shields.io/badge/License-Apache%202.0-orange" />
 </p>
 
 Overview
 
-The Hybrid Crypto Selector is a hardware-based cryptographic architecture that dynamically selects between AES and SIMON-32/64 based on application requirements and operating conditions.
+The Hybrid Cipher Selector is a hardware-based Ciphergraphic architecture that dynamically selects between AES and SIMON-32/64 based on application requirements and operating conditions.
 
 The system uses a rule-based selection mechanism that considers parameters such as:
 
@@ -29,23 +29,23 @@ Hardware acceleration availability
 
 Based on these parameters, the selection logic determines whether AES or SIMON is more suitable.
 
-The SIMON-32/64 lightweight block cipher is implemented directly in hardware using Verilog. AES execution is delegated to the host system when AES is selected, with an AES_REQ signal indicating the requirement.
+The SIMON-32/64 lightweight block Cipher is implemented directly in hardware using Verilog. AES execution is delegated to the host system when AES is selected, with an AES_REQ signal indicating the requirement.
 
 The design is developed as a Tiny Tapeout 1×1 digital ASIC project.
 
 Objectives
-Develop an adaptive cryptographic algorithm selection mechanism.
-Integrate a lightweight SIMON-32/64 cipher core in hardware.
+Develop an adaptive Ciphergraphic algorithm selection mechanism.
+Integrate a lightweight SIMON-32/64 Cipher core in hardware.
 Implement rule-based decision-making for AES and SIMON selection.
 Consider security, latency, power, packet characteristics, and hardware support.
 Provide a hardware interface for communicating with a host processor.
-Explore efficient hardware implementation of lightweight cryptographic systems.
+Explore efficient hardware implementation of lightweight Ciphergraphic systems.
 
 System Architecture
 
 The design consists of three primary components:
 
-1. Cryptographic Selection Logic
+1. Ciphergraphic Selection Logic
 
 The selection module evaluates incoming configuration parameters and calculates separate suitability scores for AES and SIMON.
 
@@ -63,13 +63,13 @@ If both algorithms receive equal scores, the selector reports an error/tie condi
 
 2. SIMON-32/64 Encryption Core
 
-SIMON-32/64 is a lightweight block cipher designed for resource-constrained hardware environments.
+SIMON-32/64 is a lightweight block Cipher designed for resource-constrained hardware environments.
 
 The SIMON implementation consists of:
 
 Key Schedule: Generates round keys from the supplied 64-bit key.
 Round Logic: Performs the iterative encryption operations.
-F Function: Implements the nonlinear transformation used in the cipher.
+F Function: Implements the nonlinear transformation used in the Cipher.
 Datapath: Processes the 32-bit plaintext through the encryption rounds.
 Top Module: Coordinates the encryption operation and completion signal.
 
@@ -78,7 +78,7 @@ The hardware accepts:
 32-bit plaintext
 64-bit encryption key
 
-It produces a 32-bit ciphertext.
+It produces a 32-bit Ciphertext.
 
 3. AES Request Interface
 
@@ -95,11 +95,11 @@ The overall operation follows these steps:
 The host writes plaintext, encryption key, and configuration parameters into the hardware registers.
 The selection logic evaluates the communication and operating parameters.
 AES and SIMON suitability scores are calculated.
-The appropriate cryptographic algorithm is selected.
+The appropriate Ciphergraphic algorithm is selected.
 If SIMON is selected, the on-chip SIMON-32/64 encryption core starts processing.
 If AES is selected, the hardware asserts AES_REQ for host-side AES execution.
 The DONE signal indicates completion of the hardware request.
-The host reads the resulting ciphertext or status information.
+The host reads the resulting Ciphertext or status information.
 
 The system also supports a FORCE_SIMON input, which bypasses the automatic selection decision and directly selects the SIMON encryption core.
 
@@ -156,7 +156,7 @@ ena	1 bit	Enable input
 Control Signals
 Signal	Description
 WE	Enables register write operations
-START	Starts a cryptographic request
+START	Starts a Ciphergraphic request
 FORCE_SIMON	Forces SIMON selection
 DONE	Indicates request completion
 AES_REQ	Requests host-side AES execution
@@ -210,7 +210,7 @@ STATUS = {
 
 Repository Structure
 text
-simon_crypto/
+simon_Cipher/
 │
 ├── src/
 │   ├── project.v
@@ -247,8 +247,8 @@ simon_f_function.v	Nonlinear F-function
 info.yaml	Tiny Tapeout project configuration
 🛠️ Technologies Used
 Verilog HDL – Hardware description and RTL implementation.
-SIMON-32/64 – Lightweight block cipher.
-AES – Host-assisted cryptographic algorithm.
+SIMON-32/64 – Lightweight block Cipher.
+AES – Host-assisted Ciphergraphic algorithm.
 Tiny Tapeout – Small-scale ASIC design and fabrication platform.
 LibreLane – ASIC implementation flow.
 Icarus Verilog – RTL simulation.
@@ -258,8 +258,8 @@ GTKWave – Waveform visualization.
 Getting Started
 1. Clone the Repository
 bash
-git clone https://github.com/RVCE-ECE/simon_crypto.git
-cd simon_crypto
+git clone https://github.com/RVCE-ECE/simon_Cipher.git
+cd simon_Cipher
 
 2. Install Prerequisites
 
@@ -333,20 +333,20 @@ Simulation waveforms can be used to inspect internal signals and verify the oper
 
 Applications
 
-Potential applications of the hybrid cryptographic architecture include:
+Potential applications of the hybrid Ciphergraphic architecture include:
 
 Internet of Things (IoT) devices.
 Resource-constrained embedded systems.
 Low-power communication systems.
 Hardware-assisted network security.
-Adaptive cryptographic processing.
+Adaptive Ciphergraphic processing.
 Security-aware hardware architectures.
 Future Enhancements
 Integrate a dedicated AES hardware encryption core.
-Extend the architecture to support additional lightweight cryptographic algorithms.
+Extend the architecture to support additional lightweight Ciphergraphic algorithms.
 Improve the algorithm selection mechanism using adaptive or machine-learning-based decision systems.
 Optimize hardware area, power consumption, and operating frequency.
-Add comprehensive cryptographic test vectors and formal verification.
+Add comprehensive Ciphergraphic test vectors and formal verification.
 Explore FPGA and ASIC implementations.
 Project Contributors
 
@@ -369,7 +369,7 @@ Dr. K. S. Geetha – Vice Principal
 Dr. K. N. Subramanya – Principal
 
 Their guidance, encouragement, and support contributed significantly to this project.
-
+DISCLAIMER :  This is an educational/research implementation only . 
 License
 
 This project is licensed under the Apache License 2.0.
@@ -377,7 +377,20 @@ This project is licensed under the Apache License 2.0.
 See the LICENSE file for details.
 
 <p align="center">
-<b>Hybrid Crypto Selector – Adaptive Security Through Hardware Intelligence</b>
+<b>Hybrid Cipher Selector – Adaptive Security Through Hardware Intelligence</b>
 <br>
 Developed at RV College of Engineering
 </p>
+
+Disclaimer and Research Scope
+
+This project is an academic hardware-design and research implementation developed at R.V. College of Engineering (RVCE).
+
+The project demonstrates RTL design concepts, hardware architecture, and algorithm-selection logic using publicly documented cryptographic algorithms.
+
+The SIMON-32/64 implementation is intended for educational and hardware-design research.
+AES processing is delegated to an external host processor; no AES encryption core is implemented on-chip.
+This project is not a certified cryptographic product or a production-ready security solution.
+No claim of export-control classification or regulatory exemption is made.
+
+The project is intended for academic study, experimentation, and research purposes.
