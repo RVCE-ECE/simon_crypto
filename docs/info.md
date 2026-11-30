@@ -40,3 +40,13 @@ high until the next START. Set `uio[6]` (FORCE_SIMON) high to bypass the selecto
 
 None. A microcontroller (e.g. the RP2040 on the Tiny Tapeout demo board) can drive the register interface;
 when AES_REQ is set it is expected to run AES-Lite in software.
+
+
+
+## Credits
+We gratefully acknowledge the Center of Excellence (CoE) in Integrated
+Circuits and Systems (ICAS) and the Department of Electronics and
+Communication Engineering (ECE) for providing the necessary resources and
+guidance. Special thanks to Dr. H V Ravish Aradhya (HoD - ECE), Dr. K R Usha Rani
+(Associate Dean - PG), Dr. K. S. Geetha (Vice Principal) and Dr. K. N. Subramanya (Principal) for their constant encouragement and support in
+facilitating this Tiny Tapeout SKY26E submission.
