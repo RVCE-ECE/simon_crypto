@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Hybrid Crypto Selector (SIMON-32/64 + AES/SIMON selection logic)"
-  author:       "Suhani Tandle"
+  author:       " Vaibhavi D , Suhani Tandle , Sri Charan S, Srinidhi H ,Shylashree N , RV College of Engineering"
   discord:      ""
   description:  "Rule-based AES-vs-SIMON selector with an on-chip SIMON-32/64 block cipher core; flags AES_REQ for the host when AES is chosen"
   language:     "Verilog"
