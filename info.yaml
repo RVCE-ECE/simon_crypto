@@ -1,1 +1,60 @@
+# Tiny Tapeout project information
+project:
+  title:        "Hybrid Crypto Selector (SIMON-32/64 + AES/SIMON selection logic)"
+  author:       "Suhani Tandle"
+  discord:      ""
+  description:  "Rule-based AES-vs-SIMON selector with an on-chip SIMON-32/64 block cipher core; flags AES_REQ for the host when AES is chosen"
+  language:     "Verilog"
+  clock_hz:     50000000   # matches CLOCK_PERIOD = 20 ns in src/config.json
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "1x1"
+
+  top_module:  "tt_um_hybrid_crypto_sel"
+
+  # Source files must be in ./src, one per line.
+  # Keep in sync with PROJECT_SOURCES in test/Makefile.
+  source_files:
+    - "project.v"
+    - "selection_logic.v"
+    - "simon_top_clean.v"
+    - "simon_key_schedule.v"
+    - "simon_datapath.v"
+    - "simon_round.v"
+    - "simon_f_function.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs
+  ui[0]: "DIN0 (write data bit 0)"
+  ui[1]: "DIN1"
+  ui[2]: "DIN2"
+  ui[3]: "DIN3"
+  ui[4]: "DIN4"
+  ui[5]: "DIN5"
+  ui[6]: "DIN6"
+  ui[7]: "DIN7 (write data bit 7)"
+
+  # Outputs
+  uo[0]: "DOUT0 (read data bit 0)"
+  uo[1]: "DOUT1"
+  uo[2]: "DOUT2"
+  uo[3]: "DOUT3"
+  uo[4]: "DOUT4"
+  uo[5]: "DOUT5"
+  uo[6]: "DOUT6"
+  uo[7]: "DOUT7 (read data bit 7)"
+
+  # Bidirectional pins
+  uio[0]: "ADDR0 (in)"
+  uio[1]: "ADDR1 (in)"
+  uio[2]: "ADDR2 (in)"
+  uio[3]: "ADDR3 (in)"
+  uio[4]: "WE (in)"
+  uio[5]: "START (in)"
+  uio[6]: "FORCE_SIMON (in)"
+  uio[7]: "DONE (out)"
+
+# Do not change!
+yaml_version: 6
 
