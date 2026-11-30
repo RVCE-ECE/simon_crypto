@@ -1,4 +1,4 @@
-Hybrid Crypto Selector – SIMON-32/64 + AES
+Hybrid Crypto Selector – SIMON-32/64 
 
 <p align="center">
 <b>An Adaptive Hardware-Based Cryptographic Selection System Using Verilog</b>
